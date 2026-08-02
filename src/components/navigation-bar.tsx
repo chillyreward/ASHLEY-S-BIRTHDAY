@@ -8,23 +8,23 @@ interface NavigationBarProps {
   totalStages?: number;
 }
 
-export function NavigationBar({ currentStage = 1, totalStages = 9 }: NavigationBarProps) {
+export function NavigationBar({ currentStage = 1, totalStages = 7 }: NavigationBarProps) {
   const scrollProgress = useScrollProgress();
 
   const formattedCurrent = String(currentStage).padStart(2, "0");
   const formattedTotal = String(totalStages).padStart(2, "0");
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 px-6 py-4 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 py-3 sm:py-4 pointer-events-none">
       <div className="max-w-6xl mx-auto flex items-center justify-between pointer-events-auto">
-        {/* Minimal Progress Badge: ♡ 01 / 09 */}
+        {/* Minimal Progress Badge: ♡ 01 / 07 */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-pink-400/20 backdrop-blur-md text-xs font-sans tracking-widest text-pink-200"
+          className="flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full glass-panel border border-pink-400/20 backdrop-blur-md text-[11px] sm:text-xs font-sans tracking-wider text-pink-200"
         >
-          <span className="text-rose-400 text-sm">&#9825;</span>
+          <span className="text-rose-400 text-xs sm:text-sm">&#9825;</span>
           <span className="font-semibold text-pink-100">{formattedCurrent}</span>
           <span className="text-pink-400/60">/</span>
           <span className="text-pink-300/70">{formattedTotal}</span>
@@ -35,9 +35,9 @@ export function NavigationBar({ currentStage = 1, totalStages = 9 }: NavigationB
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="text-[11px] tracking-widest text-pink-300/70 font-serif italic"
+          className="text-[10px] sm:text-[11px] tracking-wider sm:tracking-widest text-pink-300/80 font-serif italic truncate max-w-[140px] sm:max-w-none text-right"
         >
-          Ashley &bull; August 3, 2026
+          Ashley &bull; Aug 3, 2026
         </motion.div>
       </div>
 

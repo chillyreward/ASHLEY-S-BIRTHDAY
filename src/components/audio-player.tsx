@@ -19,7 +19,7 @@ export function AudioPlayer({ src, title, artist }: AudioPlayerProps) {
   if (hasError) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 pointer-events-auto select-none">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 pointer-events-auto select-none">
       <AnimatePresence>
         {isExpanded && (
           <motion.div
@@ -27,14 +27,14 @@ export function AudioPlayer({ src, title, artist }: AudioPlayerProps) {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 15, scale: 0.95 }}
             transition={{ duration: 0.3 }}
-            className="glass-panel rounded-full px-4 py-2 flex items-center gap-3 text-xs text-pink-100 border border-pink-400/30 shadow-lg shadow-pink-950/60"
+            className="glass-panel rounded-full px-3.5 py-2 flex items-center gap-2.5 text-xs text-pink-100 border border-pink-400/30 shadow-lg shadow-pink-950/60"
           >
             <span className={`text-pink-300 font-serif text-sm font-bold ${isPlaying ? "animate-pulse" : ""}`}>
               &#9835;
             </span>
             <div className="flex flex-col leading-tight">
-              <span className="font-semibold text-pink-100 truncate max-w-[110px]">{title}</span>
-              <span className="text-[10px] text-pink-300/70 truncate max-w-[110px]">{artist}</span>
+              <span className="font-semibold text-pink-100 truncate max-w-[90px] sm:max-w-[120px]">{title}</span>
+              <span className="text-[10px] text-pink-300/70 truncate max-w-[90px] sm:max-w-[120px]">{artist}</span>
             </div>
             <button
               onClick={toggleMute}
@@ -60,7 +60,7 @@ export function AudioPlayer({ src, title, artist }: AudioPlayerProps) {
         }}
         focus-visible="ring-2 ring-pink-300 outline-none"
         aria-label={isPlaying ? "Pause music" : "Play music"}
-        className="relative group w-11 h-11 rounded-full bg-gradient-to-r from-pink-500/90 to-rose-600/90 text-white shadow-xl shadow-pink-950/50 border border-pink-300/40 backdrop-blur-md flex items-center justify-center cursor-pointer"
+        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-pink-500/90 to-rose-600/90 text-white shadow-xl shadow-pink-950/50 border border-pink-300/40 backdrop-blur-md flex items-center justify-center cursor-pointer min-h-[44px] min-w-[44px]"
       >
         {isPlaying && (
           <span className="absolute inset-0 rounded-full bg-pink-400/30 animate-ping pointer-events-none" />
