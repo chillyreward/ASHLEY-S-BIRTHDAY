@@ -8,6 +8,7 @@ import { AudioPlayer } from "@/components/audio-player";
 import { RelationshipTimeline } from "@/components/relationship-timeline";
 import { NineteenThings } from "@/components/nineteen-things";
 import { MemoryScrapbook } from "@/components/memory-scrapbook";
+import { DigitalSurprises } from "@/components/digital-surprises";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 
 export default function Home() {
@@ -52,6 +53,9 @@ export default function Home() {
 
           {/* Phase 4D: Interactive Memory Scrapbook */}
           <MemoryScrapbook items={birthdayData.memories} />
+
+          {/* Phase 4E: Interactive Digital Surprises Gift Wall */}
+          <DigitalSurprises surprises={birthdayData.surprises} />
 
           {/* Interactive Photo Lightbox */}
           <PhotoLightbox

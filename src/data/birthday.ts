@@ -38,10 +38,12 @@ export interface MemoryScrapbookItem {
 
 export interface EnvelopeSurprise {
   id: string;
+  type: "envelope" | "gift" | "card" | "photo" | "letter";
   sender: string;
-  tagline: string;
+  instruction: string;
   title: string;
   content: string;
+  image?: string;
   stamp?: string;
   color?: string;
 }
@@ -419,31 +421,56 @@ export const birthdayData: BirthdayData = {
   ],
   surprises: [
     {
-      id: "env-1",
+      id: "surp-1",
+      type: "envelope",
       sender: "To My Favorite Person",
-      tagline: "Open when you need a reminder...",
-      title: "How Much You Mean To Me",
-      content: "Ashley, you bring so much warmth into my world. Never forget how loved, admired, and cherished you are every single day.",
+      instruction: "Open this.",
+      title: "A Gentle Reminder",
+      content: "Ashley, you bring so much warmth and light into my world. Never forget how deeply loved, admired, and cherished you are every single day.",
       stamp: "💖",
-      color: "from-pink-100 to-rose-200",
+      color: "from-pink-500/20 to-rose-600/30",
     },
     {
-      id: "env-2",
-      sender: "A Little Secret",
-      tagline: "Open for a small smile...",
-      title: "My Favorite Part of Every Day",
-      content: "No matter how busy or crazy life gets, getting to talk to you or see your face instantly turns any bad day into a good one.",
-      stamp: "🌸",
-      color: "from-rose-100 to-pink-200",
+      id: "surp-2",
+      type: "gift",
+      sender: "A Birthday Gift",
+      instruction: "Don't skip this.",
+      title: "My Favorite View",
+      content: "Out of every gorgeous sight in the world, getting to see you smile is hands down my absolute favorite.",
+      image: "/images/ashley-02.jpg",
+      stamp: "🎁",
+      color: "from-rose-500/20 to-pink-600/30",
     },
     {
-      id: "env-3",
-      sender: "Birthday Note",
-      tagline: "Open on August 3...",
+      id: "surp-3",
+      type: "card",
+      sender: "Unfold Me",
+      instruction: "There's something here.",
+      title: "The Quiet Moments",
+      content: "No matter how busy or chaotic life gets, talking to you instantly turns any day into peace.",
+      stamp: "💌",
+      color: "from-amber-500/20 to-pink-500/20",
+    },
+    {
+      id: "surp-4",
+      type: "photo",
+      sender: "Frozen Moment",
+      instruction: "Open this.",
+      title: "19 Years Of Brilliance",
+      content: "19 years of beauty, elegance, intelligence, and kindness. Celebrating everything you are today!",
+      image: "/images/ashley-04.jpg",
+      stamp: "📷",
+      color: "from-pink-600/20 to-purple-600/20",
+    },
+    {
+      id: "surp-5",
+      type: "letter",
+      sender: "One Last Note",
+      instruction: "One more...",
       title: "Welcome to 19!",
-      content: "May your 19th year be full of unforgettable adventures, endless giggles, big achievements, and all the love you deserve!",
-      stamp: "👑",
-      color: "from-pink-200 to-amber-100",
+      content: "May your 19th year be full of unforgettable adventures, endless giggles, big achievements, and all the happiness you deserve!",
+      stamp: "✨",
+      color: "from-rose-600/20 to-amber-500/20",
     },
   ],
   letter: {
