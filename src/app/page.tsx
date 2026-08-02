@@ -10,6 +10,7 @@ import { NineteenThings } from "@/components/nineteen-things";
 import { MemoryScrapbook } from "@/components/memory-scrapbook";
 import { DigitalSurprises } from "@/components/digital-surprises";
 import { BirthdayLetterComponent } from "@/components/birthday-letter";
+import { BirthdayCakeWish } from "@/components/birthday-cake-wish";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 
 export default function Home() {
@@ -60,6 +61,13 @@ export default function Home() {
 
           {/* Phase 4F: Emotional Birthday Letter */}
           <BirthdayLetterComponent letter={birthdayData.letter} />
+
+          {/* Phase 4G: Make a Wish 19-Candle Birthday Cake */}
+          <BirthdayCakeWish
+            name={birthdayData.name}
+            age={birthdayData.age}
+            finalMessage={birthdayData.finalSection.finalMessage}
+          />
 
           {/* Interactive Photo Lightbox */}
           <PhotoLightbox
