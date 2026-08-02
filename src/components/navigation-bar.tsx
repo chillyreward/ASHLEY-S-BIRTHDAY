@@ -2,38 +2,47 @@
 
 import { motion } from "motion/react";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
-import { Heart } from "lucide-react";
 
-export function NavigationBar() {
+interface NavigationBarProps {
+  currentStage?: number;
+  totalStages?: number;
+}
+
+export function NavigationBar({ currentStage = 1, totalStages = 9 }: NavigationBarProps) {
   const scrollProgress = useScrollProgress();
 
+  const formattedCurrent = String(currentStage).padStart(2, "0");
+  const formattedTotal = String(totalStages).padStart(2, "0");
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 px-4 py-3 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-40 px-6 py-4 pointer-events-none">
       <div className="max-w-6xl mx-auto flex items-center justify-between pointer-events-auto">
+        {/* Minimal Progress Badge: ♡ 01 / 09 */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-pink-400/20 backdrop-blur-md"
+          className="flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-pink-400/20 backdrop-blur-md text-xs font-sans tracking-widest text-pink-200"
         >
-          <Heart className="w-3.5 h-3.5 text-pink-400 fill-pink-400 animate-pulse" />
-          <span className="text-xs font-semibold tracking-wider text-pink-200 uppercase font-sans">
-            Ashley &bull; 19
-          </span>
+          <span className="text-rose-400 text-sm">&#9825;</span>
+          <span className="font-semibold text-pink-100">{formattedCurrent}</span>
+          <span className="text-pink-400/60">/</span>
+          <span className="text-pink-300/70">{formattedTotal}</span>
         </motion.div>
 
+        {/* Minimal Subtle Date Identifier */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="text-[11px] tracking-widest text-pink-300/80 font-serif italic"
+          className="text-[11px] tracking-widest text-pink-300/70 font-serif italic"
         >
-          August 3, 2026
+          Ashley &bull; August 3, 2026
         </motion.div>
       </div>
 
-      {/* Top Progress Line */}
-      <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-pink-950/40">
+      {/* Top Subtle Scroll Progress Line */}
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-pink-950/40">
         <motion.div
           className="h-full bg-gradient-to-r from-pink-400 via-rose-400 to-pink-300 shadow-[0_0_8px_rgba(244,63,94,0.8)]"
           style={{ width: `${scrollProgress}%` }}

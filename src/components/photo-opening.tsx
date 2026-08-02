@@ -1,198 +1,235 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import Image from "next/image";
-import { Sparkles, ChevronDown } from "lucide-react";
 
 interface PhotoOpeningProps {
-  heroImages: string[];
-  openingPhrases: {
-    subtleGreeting: string;
-    preludeText: string;
-    curiosityPrompt: string;
-  };
-  onPhotoClick?: (src: string) => void;
+  photo1?: string;
+  photo2?: string;
+  onOpen: () => void;
 }
 
 export function PhotoOpening({
-  heroImages,
-  openingPhrases,
-  onPhotoClick,
+  photo1 = "/images/ashley-01.jpg",
+  photo2 = "/images/ashley-02.jpg",
+  onOpen,
 }: PhotoOpeningProps) {
-  const [currentStage, setCurrentStage] = useState<0 | 1 | 2>(0);
+  const shouldReduceMotion = useReducedMotion();
 
-  const primaryPhoto = heroImages[0] || "/images/ashley-01.jpg";
-  const secondaryPhoto = heroImages[1] || "/images/ashley-02.jpg";
+  // Sequence state:
+  // 0: Photo 1 focus reveal
+  // 1: Photo 2 crossfade transition
+  // 2: Narrative text reveal ("Before anything else...")
+  // 3: Second narrative text ("I wanted you to see something.") & "OPEN ♡" button
+  // 4: Opening transition trigger (zooming outward, pink light spreading)
+  const [stage, setStage] = useState<0 | 1 | 2 | 3 | 4>(0);
 
-  const handleNextStage = () => {
-    if (currentStage < 2) {
-      setCurrentStage((prev) => (prev + 1) as 0 | 1 | 2);
-    } else {
-      document.getElementById("timeline")?.scrollIntoView({ behavior: "smooth" });
-    }
+  useEffect(() => {
+    // Stage 0 -> 1: Crossfade to photo 2 after initial settle
+    const timer1 = setTimeout(() => {
+      setStage(1);
+    }, 2400);
+
+    // Stage 1 -> 2: Reveal "Before anything else..."
+    const timer2 = setTimeout(() => {
+      setStage(2);
+    }, 4800);
+
+    // Stage 2 -> 3: Reveal "I wanted you to see something." and OPEN button
+    const timer3 = setTimeout(() => {
+      setStage(3);
+    }, 6800);
+
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+      clearTimeout(timer3);
+    };
+  }, []);
+
+  const handleOpenClick = () => {
+    setStage(4);
+    setTimeout(() => {
+      onOpen();
+    }, 1200);
   };
 
   return (
-    <section className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden bg-pink-950 text-pink-50">
+    <div className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden bg-pink-950 text-pink-50 select-none">
       {/* Background Film Grain */}
-      <div className="absolute inset-0 bg-grain pointer-events-none z-10" />
+      <div className="absolute inset-0 bg-grain pointer-events-none z-20 opacity-40" />
 
-      {/* Soft Floating Pink Particles */}
+      {/* Ambient Pink Soft Glow Lights */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
-        <div className="absolute top-1/4 left-1/5 w-64 h-64 rounded-full bg-pink-500/10 blur-3xl animate-float" />
-        <div className="absolute bottom-1/3 right-1/4 w-80 h-80 rounded-full bg-rose-500/10 blur-3xl animate-float-delayed" />
+        <motion.div
+          animate={
+            shouldReduceMotion
+              ? { opacity: 0.15 }
+              : {
+                  opacity: [0.15, 0.3, 0.15],
+                  scale: [1, 1.1, 1],
+                }
+          }
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40rem] h-[40rem] rounded-full bg-gradient-to-tr from-pink-500/20 via-rose-500/20 to-pink-300/10 blur-[130px]"
+        />
+
+        {/* Floating Particles */}
+        {!shouldReduceMotion && (
+          <>
+            <div className="absolute top-1/4 left-1/4 w-3 h-3 rounded-full bg-pink-300/30 blur-[2px] animate-float" />
+            <div className="absolute bottom-1/3 right-1/3 w-4 h-4 rounded-full bg-rose-400/20 blur-[3px] animate-float-delayed" />
+            <div className="absolute top-2/3 left-1/5 w-2 h-2 rounded-full bg-pink-200/40 blur-[1px] animate-float" />
+          </>
+        )}
       </div>
 
-      {/* Full-Screen Image Composition Container */}
-      <div className="absolute inset-0 w-full h-full">
-        <AnimatePresence mode="wait">
-          {currentStage === 0 && (
+      {/* Fullscreen Photo Container */}
+      <div className="absolute inset-0 w-full h-full z-0">
+        <AnimatePresence mode="sync">
+          {stage < 1 && (
             <motion.div
-              key="photo-1"
-              initial={{ opacity: 0, scale: 1.1, filter: "blur(20px)" }}
-              animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-              exit={{ opacity: 0, scale: 1.05, filter: "blur(10px)" }}
-              transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full h-full cursor-pointer"
-              onClick={() => onPhotoClick?.(primaryPhoto)}
+              key="opening-photo-1"
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 1.1, filter: "blur(16px)" }
+              }
+              animate={
+                shouldReduceMotion
+                  ? { opacity: 1 }
+                  : {
+                      opacity: 1,
+                      scale: 1,
+                      filter: "blur(0px)",
+                    }
+              }
+              exit={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 1.05, filter: "blur(8px)" }
+              }
+              transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-full h-full"
             >
               <Image
-                src={primaryPhoto}
-                alt="Ashley opening memory"
+                src={photo1}
+                alt="Ashley portrait memory photograph"
                 fill
                 priority
-                className="object-cover object-center brightness-[0.75] contrast-[1.05]"
+                className="object-cover object-center brightness-[0.72] contrast-[1.05]"
                 sizes="100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-pink-950 via-pink-950/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-pink-950 via-pink-950/40 to-pink-950/20" />
             </motion.div>
           )}
 
-          {currentStage >= 1 && (
+          {stage >= 1 && (
             <motion.div
-              key="photo-2"
-              initial={{ opacity: 0, scale: 1.08, filter: "blur(15px)" }}
-              animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-              exit={{ opacity: 0, scale: 1.04 }}
-              transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full h-full cursor-pointer"
-              onClick={() => onPhotoClick?.(secondaryPhoto)}
+              key="opening-photo-2"
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 1.08, filter: "blur(12px)" }
+              }
+              animate={
+                stage === 4
+                  ? shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { scale: 1.25, opacity: 0, filter: "blur(10px)" }
+                  : shouldReduceMotion
+                  ? { opacity: 1 }
+                  : { opacity: 1, scale: 1, filter: "blur(0px)" }
+              }
+              transition={{
+                duration: stage === 4 ? 1.2 : 2.0,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="relative w-full h-full"
             >
               <Image
-                src={secondaryPhoto}
-                alt="Ashley memory two"
+                src={photo2}
+                alt="Ashley second photograph memory"
                 fill
                 priority
                 className="object-cover object-center brightness-[0.7] contrast-[1.05]"
                 sizes="100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-pink-950 via-pink-950/50 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-pink-950 via-pink-950/50 to-pink-950/30" />
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
-      {/* Overlay Content */}
-      <div className="relative z-20 max-w-2xl px-6 text-center flex flex-col items-center justify-center space-y-8 min-h-screen py-20">
+      {/* Stage 4 Burst Overlay */}
+      <AnimatePresence>
+        {stage === 4 && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 2 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+            className="absolute inset-0 z-30 pointer-events-none bg-radial from-pink-400/40 via-rose-500/20 to-transparent blur-2xl"
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Center Narrative Overlay */}
+      <div className="relative z-30 max-w-xl px-6 text-center flex flex-col items-center justify-center space-y-6">
         <AnimatePresence mode="wait">
-          {currentStage === 0 && (
+          {stage >= 2 && stage < 4 && (
             <motion.div
-              key="text-stage-0"
-              initial={{ opacity: 0, y: 25 }}
+              key="narrative-container"
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 1, delay: 0.8 }}
-              className="space-y-6 flex flex-col items-center"
+              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+              className="space-y-4 flex flex-col items-center"
             >
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-xs text-pink-200 tracking-wider uppercase font-sans">
-                <Sparkles className="w-3.5 h-3.5 text-pink-300 animate-spin" />
-                Memory No. 01
-              </span>
-              <h2 className="font-serif text-4xl sm:text-6xl text-pink-100 font-light italic tracking-tight drop-shadow-md">
-                &ldquo;{openingPhrases.subtleGreeting}&rdquo;
-              </h2>
-              <p className="text-pink-200/80 font-sans text-sm sm:text-base max-w-md font-light">
-                Click to step into the memories we&apos;ve shared.
-              </p>
-
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={handleNextStage}
-                className="mt-6 px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-500/80 to-rose-600/80 text-white font-sans text-sm tracking-wide shadow-lg shadow-pink-900/40 border border-pink-300/30 backdrop-blur-md transition-all flex items-center gap-2"
+              <motion.p
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.2 }}
+                className="font-serif text-2xl sm:text-4xl text-pink-100 font-light italic tracking-wide drop-shadow-lg"
               >
-                <span>Look at this</span>
-                <ChevronDown className="w-4 h-4" />
-              </motion.button>
-            </motion.div>
-          )}
+                &ldquo;Before anything else...&rdquo;
+              </motion.p>
 
-          {currentStage === 1 && (
-            <motion.div
-              key="text-stage-1"
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 1 }}
-              className="space-y-6 flex flex-col items-center"
-            >
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-xs text-pink-200 tracking-wider uppercase font-sans">
-                <Sparkles className="w-3.5 h-3.5 text-rose-300" />
-                Memory No. 02
-              </span>
-              <h2 className="font-serif text-4xl sm:text-6xl text-pink-100 font-light italic tracking-tight drop-shadow-md">
-                &ldquo;{openingPhrases.preludeText}&rdquo;
-              </h2>
-              <p className="text-pink-200/80 font-sans text-sm sm:text-base max-w-md font-light">
-                There is a story of how we got here...
-              </p>
+              {stage >= 3 && (
+                <motion.p
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.4 }}
+                  className="font-serif text-3xl sm:text-5xl text-pink-50 font-normal tracking-tight drop-shadow-xl"
+                >
+                  &ldquo;I wanted you to see something.&rdquo;
+                </motion.p>
+              )}
 
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={handleNextStage}
-                className="mt-6 px-8 py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white font-sans text-sm tracking-wide shadow-xl shadow-pink-900/50 border border-pink-200/40 transition-all flex items-center gap-2"
-              >
-                <span>{openingPhrases.curiosityPrompt}</span>
-                <ChevronDown className="w-4 h-4 animate-bounce" />
-              </motion.button>
-            </motion.div>
-          )}
-
-          {currentStage === 2 && (
-            <motion.div
-              key="text-stage-2"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
-              className="space-y-6 flex flex-col items-center"
-            >
-              <span className="text-pink-300 font-cursive text-3xl sm:text-4xl drop-shadow">
-                Our Relationship Journey
-              </span>
-              <h1 className="font-serif text-3xl sm:text-5xl text-pink-50 leading-tight">
-                Before You Turn 19...
-              </h1>
-              <p className="text-pink-200/90 text-sm sm:text-base max-w-lg font-light leading-relaxed">
-                Let&apos;s travel back through time and relive how every single moment led us right here.
-              </p>
-
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => {
-                  document.getElementById("timeline")?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="mt-4 px-10 py-4 rounded-full bg-pink-500/90 text-white font-sans font-medium text-sm tracking-wider shadow-2xl shadow-pink-600/50 border border-pink-200/50 flex items-center gap-3 group"
-              >
-                <span>Begin Our Story</span>
-                <ChevronDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
-              </motion.button>
+              {stage >= 3 && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.8 }}
+                  className="pt-6"
+                >
+                  <motion.button
+                    whileHover={shouldReduceMotion ? {} : { scale: 1.06, boxShadow: "0 0 30px rgba(244, 63, 94, 0.6)" }}
+                    whileTap={shouldReduceMotion ? {} : { scale: 0.94 }}
+                    onClick={handleOpenClick}
+                    focus-visible="ring-2 ring-pink-300 outline-none"
+                    aria-label="Open experience"
+                    className="px-10 py-4 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 text-white font-sans text-sm sm:text-base font-medium tracking-widest uppercase shadow-2xl shadow-rose-900/60 border border-pink-200/40 backdrop-blur-md transition-all cursor-pointer flex items-center gap-3 group"
+                  >
+                    <span>OPEN &#9825;</span>
+                  </motion.button>
+                </motion.div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
       </div>
-    </section>
+    </div>
   );
 }
