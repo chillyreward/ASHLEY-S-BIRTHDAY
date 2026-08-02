@@ -5,41 +5,52 @@ import { birthdayData } from "@/data/birthday";
 import { PhotoOpening } from "@/components/photo-opening";
 import { NavigationBar } from "@/components/navigation-bar";
 import { AudioPlayer } from "@/components/audio-player";
+import { RelationshipTimeline } from "@/components/relationship-timeline";
+import { PhotoLightbox } from "@/components/photo-lightbox";
 
 export default function Home() {
   const [hasOpened, setHasOpened] = useState(false);
+  const [activeStage, setActiveStage] = useState(1);
+  const [lightboxState, setLightboxState] = useState<{
+    src: string | null;
+    caption?: string;
+  }>({ src: null });
 
   return (
     <main className="relative min-h-screen bg-pink-950 text-pink-50 overflow-x-hidden select-none">
       {!hasOpened ? (
-        /* Cinematic Photo Opening */
+        /* Phase 4A: Cinematic Photo Opening */
         <PhotoOpening
           photo1="/images/ashley-01.jpg"
           photo2="/images/ashley-02.jpg"
           onOpen={() => setHasOpened(true)}
         />
       ) : (
-        /* Opened Experience State */
-        <div className="relative min-h-screen flex flex-col items-center justify-center">
-          <NavigationBar currentStage={1} totalStages={9} />
+        /* Phase 4B: Our Story & Relationship Timeline */
+        <div className="relative min-h-screen flex flex-col">
+          {/* Top Subtle Progress Indicator: ♡ 01 / 09 */}
+          <NavigationBar currentStage={activeStage} totalStages={9} />
 
+          {/* Floating Audio Controller */}
           <AudioPlayer
             src={birthdayData.audio.src}
             title={birthdayData.audio.title}
             artist={birthdayData.audio.artist}
           />
 
-          <div className="relative z-10 max-w-xl px-6 text-center space-y-6 animate-fadeIn">
-            <span className="text-rose-400 font-serif text-3xl font-light italic">
-              &ldquo;Before you turn 19...&rdquo;
-            </span>
-            <h1 className="font-serif text-4xl sm:text-6xl text-pink-100 font-light tracking-tight">
-              Ashley&apos;s 19th Birthday
-            </h1>
-            <p className="text-pink-200/80 font-sans text-sm sm:text-base font-light leading-relaxed">
-              The story begins...
-            </p>
-          </div>
+          {/* Relationship Story Timeline */}
+          <RelationshipTimeline
+            items={birthdayData.relationshipTimeline}
+            onPhotoClick={(src, caption) => setLightboxState({ src, caption })}
+            onActiveStageChange={(stageIdx) => setActiveStage(stageIdx)}
+          />
+
+          {/* Interactive Photo Lightbox */}
+          <PhotoLightbox
+            src={lightboxState.src}
+            caption={lightboxState.caption}
+            onClose={() => setLightboxState({ src: null })}
+          />
         </div>
       )}
     </main>
