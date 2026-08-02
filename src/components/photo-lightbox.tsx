@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Image from "next/image";
 import { X } from "lucide-react";
@@ -11,6 +12,16 @@ interface PhotoLightboxProps {
 }
 
 export function PhotoLightbox({ src, caption, onClose }: PhotoLightboxProps) {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    if (src) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [src, onClose]);
+
   return (
     <AnimatePresence>
       {src && (
@@ -19,12 +30,16 @@ export function PhotoLightbox({ src, caption, onClose }: PhotoLightboxProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
+          tabIndex={-1}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enlarged photo view"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-xl cursor-zoom-out"
         >
           <button
             onClick={onClose}
-            className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors focus:outline-none z-10"
-            aria-label="Close photo"
+            className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 z-10 min-h-[44px] min-w-[44px] flex items-center justify-center"
+            aria-label="Close enlarged photo"
           >
             <X className="w-6 h-6" />
           </button>
@@ -37,10 +52,10 @@ export function PhotoLightbox({ src, caption, onClose }: PhotoLightboxProps) {
             onClick={(e) => e.stopPropagation()}
             className="relative max-w-4xl max-h-[85vh] w-full h-full flex flex-col items-center justify-center cursor-default rounded-2xl overflow-hidden glass-panel p-2 border border-pink-400/20"
           >
-            <div className="relative w-full h-full min-h-[400px]">
+            <div className="relative w-full h-full min-h-[300px] sm:min-h-[400px]">
               <Image
                 src={src}
-                alt={caption || "Ashley photo"}
+                alt={caption || "Ashley photograph memory detail"}
                 fill
                 className="object-contain rounded-lg"
                 sizes="(max-width: 1200px) 100vw, 1200px"
@@ -48,7 +63,7 @@ export function PhotoLightbox({ src, caption, onClose }: PhotoLightboxProps) {
               />
             </div>
             {caption && (
-              <p className="mt-3 text-center text-sm font-serif italic text-pink-200 px-4 py-2">
+              <p className="mt-3 text-center text-sm sm:text-base font-serif italic text-pink-100 px-4 py-2">
                 {caption}
               </p>
             )}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { EnvelopeSurprise } from "@/data/birthday";
@@ -20,6 +20,16 @@ export function DigitalSurprises({ surprises }: DigitalSurprisesProps) {
     setOpenedIds((prev) => new Set(prev).add(surprise.id));
     setActiveSurprise(surprise);
   };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveSurprise(null);
+    };
+    if (activeSurprise) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeSurprise]);
 
   const hasOpenedMultiple = openedIds.size >= 3;
 
@@ -97,7 +107,7 @@ export function DigitalSurprises({ surprises }: DigitalSurprisesProps) {
                     handleOpen(item);
                   }
                 }}
-                className={`group relative cursor-pointer p-6 sm:p-8 rounded-3xl glass-panel border transition-all duration-300 select-none focus:outline-none focus:ring-4 focus:ring-pink-400 flex flex-col justify-between min-h-[220px] ${
+                className={`group relative cursor-pointer p-6 sm:p-8 rounded-3xl glass-panel border transition-all duration-300 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 flex flex-col justify-between min-h-[220px] ${
                   isOpened
                     ? "border-pink-400/40 bg-pink-900/20"
                     : "border-pink-300/20 hover:border-pink-300/50 shadow-xl shadow-pink-950/60"
@@ -113,7 +123,7 @@ export function DigitalSurprises({ surprises }: DigitalSurprisesProps) {
                     {item.type === "letter" && <Mail className="w-6 h-6 text-rose-300" />}
                   </div>
 
-                  <span className="text-xl">{item.stamp || "💖"}</span>
+                  <span className="text-xl" aria-hidden="true">{item.stamp || "💖"}</span>
                 </div>
 
                 {/* Object Content Prompt */}
@@ -131,7 +141,7 @@ export function DigitalSurprises({ surprises }: DigitalSurprisesProps) {
                   <span className="font-semibold tracking-wide text-rose-300">
                     {isOpened ? "Opened ♡" : item.instruction}
                   </span>
-                  <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                  <span className="group-hover:translate-x-1 transition-transform" aria-hidden="true">&rarr;</span>
                 </div>
               </motion.div>
             );
@@ -164,6 +174,10 @@ export function DigitalSurprises({ surprises }: DigitalSurprisesProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveSurprise(null)}
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeSurprise.title}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-xl cursor-zoom-out"
           >
             <motion.div
@@ -186,14 +200,14 @@ export function DigitalSurprises({ surprises }: DigitalSurprisesProps) {
             >
               <button
                 onClick={() => setActiveSurprise(null)}
-                className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-pink-200 transition-colors focus:outline-none"
-                aria-label="Close surprise"
+                className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-pink-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 min-h-[44px] min-w-[44px] flex items-center justify-center"
+                aria-label="Close surprise note"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="flex items-center gap-3">
-                <span className="text-3xl">{activeSurprise.stamp || "💌"}</span>
+                <span className="text-3xl" aria-hidden="true">{activeSurprise.stamp || "💌"}</span>
                 <div>
                   <span className="text-xs font-sans uppercase tracking-widest text-pink-300">
                     {activeSurprise.sender}
@@ -223,7 +237,7 @@ export function DigitalSurprises({ surprises }: DigitalSurprisesProps) {
               <div className="pt-4 flex justify-end">
                 <button
                   onClick={() => setActiveSurprise(null)}
-                  className="px-6 py-2.5 rounded-full bg-pink-500/80 hover:bg-pink-500 text-white font-sans text-xs uppercase tracking-wider font-semibold shadow-md transition-all"
+                  className="px-6 py-2.5 rounded-full bg-pink-500/80 hover:bg-pink-500 text-white font-sans text-xs uppercase tracking-wider font-semibold shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 min-h-[44px]"
                 >
                   Close ♡
                 </button>

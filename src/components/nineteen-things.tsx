@@ -39,7 +39,7 @@ export function NineteenThings({ items }: NineteenThingsProps) {
     }
   }, [currentIndex, isCompleted]);
 
-  // Keyboard Navigation
+  // Keyboard Navigation (Arrow keys)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") handleNext();
@@ -132,7 +132,10 @@ export function NineteenThings({ items }: NineteenThingsProps) {
                     if (info.offset.x < -50) handleNext();
                     if (info.offset.x > 50) handlePrev();
                   }}
-                  className="absolute inset-0 glass-panel rounded-3xl p-8 sm:p-10 border border-pink-300/30 shadow-2xl shadow-pink-950/70 flex flex-col justify-between cursor-grab active:cursor-grabbing space-y-6 select-none"
+                  tabIndex={0}
+                  role="region"
+                  aria-label={`Card ${currentIndex + 1} of 19: ${currentItem.title}`}
+                  className="absolute inset-0 glass-panel rounded-3xl p-8 sm:p-10 border border-pink-300/30 shadow-2xl shadow-pink-950/70 flex flex-col justify-between cursor-grab active:cursor-grabbing space-y-6 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300"
                 >
                   <div className="flex items-center justify-between">
                     <span className="w-10 h-10 rounded-full bg-pink-500/20 border border-pink-400/30 flex items-center justify-center font-serif text-pink-200 text-sm font-semibold">
@@ -151,7 +154,7 @@ export function NineteenThings({ items }: NineteenThingsProps) {
                   </div>
 
                   <div className="flex items-center justify-between text-[11px] font-sans text-pink-300/60 pt-4 border-t border-pink-400/15">
-                    <span>Swipe or use arrows</span>
+                    <span>Swipe or use keyboard arrow keys</span>
                     <span>Card {currentIndex + 1} of 19</span>
                   </div>
                 </motion.div>
@@ -163,15 +166,16 @@ export function NineteenThings({ items }: NineteenThingsProps) {
               <button
                 onClick={handlePrev}
                 disabled={currentIndex === 0}
-                className="p-3.5 rounded-full glass-panel text-pink-200 hover:text-white hover:border-pink-300/50 disabled:opacity-30 disabled:cursor-not-allowed transition-all focus:outline-none focus:ring-2 focus:ring-pink-300"
-                aria-label="Previous card"
+                className="p-3.5 rounded-full glass-panel text-pink-200 hover:text-white hover:border-pink-300/50 disabled:opacity-30 disabled:cursor-not-allowed transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 min-h-[44px] min-w-[44px] flex items-center justify-center"
+                aria-label="Previous reason card"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
 
               <button
                 onClick={handleNext}
-                className="px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 text-white font-sans text-xs sm:text-sm tracking-wider font-medium uppercase shadow-lg shadow-pink-950/50 border border-pink-200/40 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-pink-300"
+                className="px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 text-white font-sans text-xs sm:text-sm tracking-wider font-medium uppercase shadow-lg shadow-pink-950/50 border border-pink-200/40 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 min-h-[44px]"
+                aria-label={currentIndex === total - 1 ? "Finish card deck" : "Next reason card"}
               >
                 <span>{currentIndex === total - 1 ? "Finish" : "Next Reason"}</span>
                 <ChevronRight className="w-4 h-4" />
@@ -208,7 +212,7 @@ export function NineteenThings({ items }: NineteenThingsProps) {
                   setCurrentIndex(0);
                   setIsCompleted(false);
                 }}
-                className="text-xs font-sans text-pink-300 hover:text-pink-100 underline underline-offset-4 transition-colors"
+                className="text-xs font-sans text-pink-300 hover:text-pink-100 underline underline-offset-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 rounded px-2 py-1"
               >
                 Replay 19 Reasons
               </button>
