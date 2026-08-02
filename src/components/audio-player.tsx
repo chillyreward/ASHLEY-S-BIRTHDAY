@@ -19,7 +19,7 @@ export function AudioPlayer({ src, title, artist }: AudioPlayerProps) {
   if (hasError) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 pointer-events-auto select-none">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 bottom-safe right-safe z-50 flex items-center gap-2 pointer-events-auto select-none">
       <AnimatePresence>
         {isExpanded && (
           <motion.div

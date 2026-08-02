@@ -15,7 +15,7 @@ export function NavigationBar({ currentStage = 1, totalStages = 7 }: NavigationB
   const formattedTotal = String(totalStages).padStart(2, "0");
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 py-3 sm:py-4 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 py-3 sm:py-4 pt-safe pointer-events-none">
       <div className="max-w-6xl mx-auto flex items-center justify-between pointer-events-auto">
         {/* Minimal Progress Badge: ♡ 01 / 07 */}
         <motion.div

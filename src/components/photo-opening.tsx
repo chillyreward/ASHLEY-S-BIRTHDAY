@@ -56,7 +56,7 @@ export function PhotoOpening({
   };
 
   return (
-    <div className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden bg-pink-950 text-pink-50 select-none">
+    <div className="relative w-full min-h-screen-svh flex flex-col items-center justify-center overflow-hidden bg-pink-950 text-pink-50 select-none">
       {/* Background Film Grain */}
       <div className="absolute inset-0 bg-grain pointer-events-none z-20 opacity-40" />
 
@@ -220,7 +220,7 @@ export function PhotoOpening({
                     onClick={handleOpenClick}
                     focus-visible="ring-2 ring-pink-300 outline-none"
                     aria-label="Open experience"
-                    className="px-10 py-4 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 text-white font-sans text-sm sm:text-base font-medium tracking-widest uppercase shadow-2xl shadow-rose-900/60 border border-pink-200/40 backdrop-blur-md transition-all cursor-pointer flex items-center gap-3 group"
+                    className="px-10 py-4 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 text-white font-sans text-sm sm:text-base font-medium tracking-widest uppercase shadow-2xl shadow-rose-900/60 border border-pink-200/40 backdrop-blur-md transition-all cursor-pointer flex items-center gap-3 group min-h-[44px]"
                   >
                     <span>OPEN &#9825;</span>
                   </motion.button>

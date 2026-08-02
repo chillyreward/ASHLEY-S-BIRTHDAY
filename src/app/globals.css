@@ -5,6 +5,15 @@
     --font-serif: var(--font-serif), Georgia, serif;
     --font-sans: var(--font-sans), system-ui, sans-serif;
     --font-cursive: var(--font-cursive), cursive;
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+  }
+
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
   }
 }
 
@@ -18,6 +27,34 @@
 
 .font-cursive {
   font-family: var(--font-cursive);
+}
+
+/* Safe Area Utility Classes for Modern Phones */
+.pt-safe {
+  padding-top: max(1rem, var(--sat));
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, var(--sab));
+}
+
+.bottom-safe {
+  bottom: max(1rem, var(--sab));
+}
+
+.right-safe {
+  right: max(1rem, var(--sar));
+}
+
+/* Small Viewport Height Utility (Mobile Address Bar Fix) */
+.min-h-screen-svh {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.h-screen-svh {
+  height: 100vh;
+  height: 100svh;
 }
 
 /* Subtle Film Grain Overlay */
