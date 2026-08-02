@@ -11,6 +11,7 @@ import { MemoryScrapbook } from "@/components/memory-scrapbook";
 import { DigitalSurprises } from "@/components/digital-surprises";
 import { BirthdayLetterComponent } from "@/components/birthday-letter";
 import { BirthdayCakeWish } from "@/components/birthday-cake-wish";
+import { FinalReveal } from "@/components/final-reveal";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 
 export default function Home() {
@@ -66,8 +67,11 @@ export default function Home() {
           <BirthdayCakeWish
             name={birthdayData.name}
             age={birthdayData.age}
-            finalMessage={birthdayData.finalSection.finalMessage}
+            finalMessage={birthdayData.finalSection.line4}
           />
+
+          {/* Phase 4H: Final Reveal & Special Footer */}
+          <FinalReveal data={birthdayData.finalSection} />
 
           {/* Interactive Photo Lightbox */}
           <PhotoLightbox

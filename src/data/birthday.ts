@@ -62,6 +62,17 @@ export interface BirthdayWish {
   author?: string;
 }
 
+export interface FinalSectionData {
+  openingWait: string;
+  openingNotice: string;
+  finalImage: string;
+  line1: string;
+  line2: string;
+  line3: string;
+  line4: string;
+  footerText: string;
+}
+
 export interface BirthdayData {
   name: string;
   age: number;
@@ -85,12 +96,7 @@ export interface BirthdayData {
   surprises: EnvelopeSurprise[];
   letter: BirthdayLetter;
   wishes: BirthdayWish[];
-  finalSection: {
-    title: string;
-    subtitle: string;
-    image: string;
-    finalMessage: string;
-  };
+  finalSection: FinalSectionData;
 }
 
 export const birthdayData: BirthdayData = {
@@ -490,9 +496,13 @@ export const birthdayData: BirthdayData = {
     { id: "w-3", wish: "Health, happiness, and unforgettable new adventures." },
   ],
   finalSection: {
-    title: "Forever Celebrating Ashley",
-    subtitle: "Happy 19th Birthday, Ashley! August 3, 2026.",
-    image: "/images/ashley-01.jpg",
-    finalMessage: "Thank you for being the most incredible person in my life. Here's to 19 and beyond!",
+    openingWait: "Wait...",
+    openingNotice: "One last thing.",
+    finalImage: "/images/ashley-01.jpg",
+    line1: "Out of all the people in the world...",
+    line2: "I'm really glad I get to know you.",
+    line3: "Happy Birthday, Ashley.",
+    line4: "Welcome to 19. ♡",
+    footerText: "Made especially for Ashley · August 3, 2026",
   },
 };
