@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Music, Volume2, VolumeX, Pause, Disc } from "lucide-react";
+import { Volume2, VolumeX, Pause, Play } from "lucide-react";
 import { useAudio } from "@/hooks/use-audio";
 
 interface AudioPlayerProps {
@@ -12,28 +12,34 @@ interface AudioPlayerProps {
 }
 
 export function AudioPlayer({ src, title, artist }: AudioPlayerProps) {
-  const { isPlaying, isMuted, togglePlay, toggleMute } = useAudio(src);
+  const { isPlaying, isMuted, hasError, togglePlay, toggleMute } = useAudio(src);
   const [isExpanded, setIsExpanded] = useState(false);
 
+  // If audio file has an error or is unavailable, hide control elegantly
+  if (hasError) return null;
+
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2">
+    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 pointer-events-auto select-none">
       <AnimatePresence>
         {isExpanded && (
           <motion.div
-            initial={{ opacity: 0, x: 20, scale: 0.9 }}
+            initial={{ opacity: 0, x: 15, scale: 0.95 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: 20, scale: 0.9 }}
-            className="glass-panel rounded-full px-4 py-2 flex items-center gap-3 text-xs text-pink-100 border border-pink-400/30 shadow-lg shadow-pink-900/30"
+            exit={{ opacity: 0, x: 15, scale: 0.95 }}
+            transition={{ duration: 0.3 }}
+            className="glass-panel rounded-full px-4 py-2 flex items-center gap-3 text-xs text-pink-100 border border-pink-400/30 shadow-lg shadow-pink-950/60"
           >
-            <Disc className={`w-4 h-4 text-pink-400 ${isPlaying ? "animate-spin" : ""}`} />
-            <div className="flex flex-col">
-              <span className="font-semibold text-pink-200 truncate max-w-[120px]">{title}</span>
-              <span className="text-[10px] text-pink-300/70 truncate max-w-[120px]">{artist}</span>
+            <span className={`text-pink-300 font-serif text-sm font-bold ${isPlaying ? "animate-pulse" : ""}`}>
+              &#9835;
+            </span>
+            <div className="flex flex-col leading-tight">
+              <span className="font-semibold text-pink-100 truncate max-w-[110px]">{title}</span>
+              <span className="text-[10px] text-pink-300/70 truncate max-w-[110px]">{artist}</span>
             </div>
             <button
               onClick={toggleMute}
-              className="p-1 hover:text-pink-300 transition-colors text-pink-400"
-              aria-label={isMuted ? "Unmute" : "Mute"}
+              className="p-1 hover:text-pink-200 transition-colors text-pink-400 focus:outline-none focus:ring-1 focus:ring-pink-300 rounded"
+              aria-label={isMuted ? "Unmute audio" : "Mute audio"}
             >
               {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
             </button>
@@ -43,7 +49,7 @@ export function AudioPlayer({ src, title, artist }: AudioPlayerProps) {
 
       <motion.button
         whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.95 }}
+        whileTap={{ scale: 0.92 }}
         onClick={() => {
           if (!isPlaying && !isExpanded) {
             togglePlay();
@@ -52,18 +58,22 @@ export function AudioPlayer({ src, title, artist }: AudioPlayerProps) {
             setIsExpanded(!isExpanded);
           }
         }}
-        className="relative group p-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-xl shadow-pink-600/30 border border-pink-300/40 flex items-center justify-center focus:outline-none"
-        aria-label="Audio player"
+        focus-visible="ring-2 ring-pink-300 outline-none"
+        aria-label={isPlaying ? "Pause music" : "Play music"}
+        className="relative group w-11 h-11 rounded-full bg-gradient-to-r from-pink-500/90 to-rose-600/90 text-white shadow-xl shadow-pink-950/50 border border-pink-300/40 backdrop-blur-md flex items-center justify-center cursor-pointer"
       >
-        {/* Animated pulse ring when playing */}
         {isPlaying && (
-          <span className="absolute inset-0 rounded-full bg-pink-400/40 animate-ping" />
+          <span className="absolute inset-0 rounded-full bg-pink-400/30 animate-ping pointer-events-none" />
         )}
         <div className="relative z-10 flex items-center justify-center">
           {isPlaying ? (
-            <Pause className="w-5 h-5 text-white" />
+            <Pause className="w-4 h-4 text-white" />
+          ) : isExpanded ? (
+            <Play className="w-4 h-4 text-white ml-0.5" />
           ) : (
-            <Music className="w-5 h-5 text-white group-hover:rotate-12 transition-transform" />
+            <span className="font-serif text-lg font-bold text-white group-hover:rotate-12 transition-transform">
+              &#9835;
+            </span>
           )}
         </div>
       </motion.button>

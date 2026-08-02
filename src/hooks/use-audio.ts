@@ -12,30 +12,49 @@ export function useAudio(src: string, options: UseAudioOptions = {}) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [hasError, setHasError] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const audio = new Audio(src);
+    if (!src) {
+      return;
+    }
+
+    const audio = new Audio();
+    audio.preload = "none";
+    audio.src = src;
     audio.loop = loop;
     audio.volume = volume;
     audioRef.current = audio;
 
-    const handleCanPlayThrough = () => setIsLoaded(true);
+    const handleCanPlay = () => {
+      setIsLoaded(true);
+      setHasError(false);
+    };
+
+    const handleError = () => {
+      setHasError(true);
+      setIsPlaying(false);
+    };
+
     const handleEnded = () => setIsPlaying(false);
+
     const handleTimeUpdate = () => {
       if (audio.duration) {
         setProgress((audio.currentTime / audio.duration) * 100);
       }
     };
 
-    audio.addEventListener("canplaythrough", handleCanPlayThrough);
+    audio.addEventListener("canplay", handleCanPlay);
+    audio.addEventListener("error", handleError);
     audio.addEventListener("ended", handleEnded);
     audio.addEventListener("timeupdate", handleTimeUpdate);
 
     return () => {
       audio.pause();
-      audio.removeEventListener("canplaythrough", handleCanPlayThrough);
+      audio.removeEventListener("canplay", handleCanPlay);
+      audio.removeEventListener("error", handleError);
       audio.removeEventListener("ended", handleEnded);
       audio.removeEventListener("timeupdate", handleTimeUpdate);
       audioRef.current = null;
@@ -43,7 +62,7 @@ export function useAudio(src: string, options: UseAudioOptions = {}) {
   }, [src, loop, volume]);
 
   const togglePlay = useCallback(async () => {
-    if (!audioRef.current) return;
+    if (!audioRef.current || hasError || !src) return;
     try {
       if (isPlaying) {
         audioRef.current.pause();
@@ -56,17 +75,18 @@ export function useAudio(src: string, options: UseAudioOptions = {}) {
       console.warn("Audio playback interrupted or blocked by browser policy:", err);
       setIsPlaying(false);
     }
-  }, [isPlaying]);
+  }, [isPlaying, hasError, src]);
 
   const toggleMute = useCallback(() => {
-    if (!audioRef.current) return;
+    if (!audioRef.current || hasError || !src) return;
     audioRef.current.muted = !isMuted;
     setIsMuted(!isMuted);
-  }, [isMuted]);
+  }, [isMuted, hasError, src]);
 
   return {
     isPlaying,
     isLoaded,
+    hasError: !src || hasError,
     isMuted,
     progress,
     togglePlay,
