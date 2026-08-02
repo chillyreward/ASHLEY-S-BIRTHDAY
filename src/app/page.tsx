@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { birthdayData } from "@/data/birthday";
 import { PhotoOpening } from "@/components/photo-opening";
 import { NavigationBar } from "@/components/navigation-bar";
@@ -14,6 +14,16 @@ import { BirthdayCakeWish } from "@/components/birthday-cake-wish";
 import { FinalReveal } from "@/components/final-reveal";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 
+const SECTION_IDS = [
+  "story-timeline",
+  "nineteen-things",
+  "memory-scrapbook",
+  "digital-surprises",
+  "birthday-letter",
+  "birthday-wish",
+  "final-reveal",
+];
+
 export default function Home() {
   const [hasOpened, setHasOpened] = useState(false);
   const [activeStage, setActiveStage] = useState(1);
@@ -21,6 +31,36 @@ export default function Home() {
     src: string | null;
     caption?: string;
   }>({ src: null });
+
+  // Section Observer for active stage progress indicator (01 / 07)
+  useEffect(() => {
+    if (!hasOpened) return;
+
+    const observers: IntersectionObserver[] = [];
+
+    SECTION_IDS.forEach((id, idx) => {
+      const element = document.getElementById(id);
+      if (!element) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveStage(idx + 1);
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+
+      observer.observe(element);
+      observers.push(observer);
+    });
+
+    return () => {
+      observers.forEach((obs) => obs.disconnect());
+    };
+  }, [hasOpened]);
 
   return (
     <main className="relative min-h-screen bg-pink-950 text-pink-50 overflow-x-hidden select-none">
@@ -34,8 +74,8 @@ export default function Home() {
       ) : (
         /* Opened Experience State */
         <div className="relative min-h-screen flex flex-col">
-          {/* Top Subtle Progress Indicator: ♡ 01 / 09 */}
-          <NavigationBar currentStage={activeStage} totalStages={9} />
+          {/* Top Subtle Progress Indicator: ♡ 01 / 07 */}
+          <NavigationBar currentStage={activeStage} totalStages={SECTION_IDS.length} />
 
           {/* Floating Audio Controller */}
           <AudioPlayer
@@ -44,33 +84,47 @@ export default function Home() {
             artist={birthdayData.audio.artist}
           />
 
-          {/* Phase 4B: Relationship Story Timeline */}
+          {/* Section 1: Relationship Story Timeline */}
           <RelationshipTimeline
             items={birthdayData.relationshipTimeline}
             onPhotoClick={(src, caption) => setLightboxState({ src, caption })}
-            onActiveStageChange={(stageIdx) => setActiveStage(stageIdx)}
           />
 
-          {/* Phase 4C: 19 Things About Ashley Interactive Cards */}
+          {/* Section Divider */}
+          <div className="w-full h-px bg-gradient-to-r from-transparent via-pink-400/20 to-transparent" />
+
+          {/* Section 2: 19 Things About Ashley Interactive Cards */}
           <NineteenThings items={birthdayData.nineteenThings} />
 
-          {/* Phase 4D: Interactive Memory Scrapbook */}
+          {/* Section Divider */}
+          <div className="w-full h-px bg-gradient-to-r from-transparent via-rose-400/20 to-transparent" />
+
+          {/* Section 3: Interactive Memory Scrapbook */}
           <MemoryScrapbook items={birthdayData.memories} />
 
-          {/* Phase 4E: Interactive Digital Surprises Gift Wall */}
+          {/* Section Divider */}
+          <div className="w-full h-px bg-gradient-to-r from-transparent via-pink-400/20 to-transparent" />
+
+          {/* Section 4: Interactive Digital Surprises Gift Wall */}
           <DigitalSurprises surprises={birthdayData.surprises} />
 
-          {/* Phase 4F: Emotional Birthday Letter */}
+          {/* Section Divider */}
+          <div className="w-full h-px bg-gradient-to-r from-transparent via-rose-400/20 to-transparent" />
+
+          {/* Section 5: Emotional Birthday Letter */}
           <BirthdayLetterComponent letter={birthdayData.letter} />
 
-          {/* Phase 4G: Make a Wish 19-Candle Birthday Cake */}
+          {/* Section Divider */}
+          <div className="w-full h-px bg-gradient-to-r from-transparent via-pink-400/20 to-transparent" />
+
+          {/* Section 6: Make a Wish 19-Candle Birthday Cake */}
           <BirthdayCakeWish
             name={birthdayData.name}
             age={birthdayData.age}
             finalMessage={birthdayData.finalSection.line4}
           />
 
-          {/* Phase 4H: Final Reveal & Special Footer */}
+          {/* Section 7: Final Reveal & Special Footer */}
           <FinalReveal data={birthdayData.finalSection} />
 
           {/* Interactive Photo Lightbox */}
