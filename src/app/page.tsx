@@ -7,6 +7,7 @@ import { NavigationBar } from "@/components/navigation-bar";
 import { AudioPlayer } from "@/components/audio-player";
 import { RelationshipTimeline } from "@/components/relationship-timeline";
 import { NineteenThings } from "@/components/nineteen-things";
+import { MemoryScrapbook } from "@/components/memory-scrapbook";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 
 export default function Home() {
@@ -48,6 +49,9 @@ export default function Home() {
 
           {/* Phase 4C: 19 Things About Ashley Interactive Cards */}
           <NineteenThings items={birthdayData.nineteenThings} />
+
+          {/* Phase 4D: Interactive Memory Scrapbook */}
+          <MemoryScrapbook items={birthdayData.memories} />
 
           {/* Interactive Photo Lightbox */}
           <PhotoLightbox

@@ -32,6 +32,8 @@ export interface MemoryScrapbookItem {
   image: string;
   rotation?: number;
   note?: string;
+  prompt?: string;
+  tapeColor?: string;
 }
 
 export interface EnvelopeSurprise {
@@ -318,7 +320,7 @@ export const birthdayData: BirthdayData = {
     },
     {
       id: 14,
-      title: "Your Gentle touch",
+      title: "Your Gentle Touch",
       category: "Tenderness",
       description: "The comfort in a simple squeeze of the hand or a warm hug.",
     },
@@ -359,32 +361,60 @@ export const birthdayData: BirthdayData = {
       caption: "Golden hour memories with you",
       date: "Summer 2026",
       image: "/images/ashley-01.jpg",
-      rotation: -3,
+      rotation: -3.5,
       note: "One of my absolute favorite photos of you.",
+      prompt: "Remember this?",
+      tapeColor: "bg-pink-300/40",
     },
     {
       id: "m-2",
       caption: "That unforgettable smile",
       date: "Recent Moments",
       image: "/images/ashley-02.jpg",
-      rotation: 2,
+      rotation: 2.5,
       note: "You look so naturally gorgeous here.",
+      prompt: "Open this.",
+      tapeColor: "bg-rose-300/40",
     },
     {
       id: "m-3",
       caption: "Soft laughter & quiet joy",
       date: "Special Times",
       image: "/images/ashley-03.jpg",
-      rotation: -2,
+      rotation: -2.0,
       note: "A core memory frozen in time.",
+      prompt: "One of my favorites.",
+      tapeColor: "bg-amber-200/40",
     },
     {
       id: "m-4",
       caption: "Celebrating 19 amazing years",
       date: "August 3, 2026",
       image: "/images/ashley-04.jpg",
-      rotation: 4,
+      rotation: 4.0,
       note: "Here's to your best chapter yet!",
+      prompt: "There's another one.",
+      tapeColor: "bg-pink-400/40",
+    },
+    {
+      id: "m-5",
+      caption: "Serene & breathtaking moments",
+      date: "Precious Snapshots",
+      image: "/images/ashley-01.jpg",
+      rotation: -4.0,
+      note: "Every angle of your smile captures a story.",
+      prompt: "Remember this?",
+      tapeColor: "bg-rose-200/40",
+    },
+    {
+      id: "m-6",
+      caption: "Radiant warmth & beauty",
+      date: "Unforgettable Days",
+      image: "/images/ashley-03.jpg",
+      rotation: 3.0,
+      note: "A memory that always brings an instant smile.",
+      prompt: "One of my favorites.",
+      tapeColor: "bg-pink-300/40",
     },
   ],
   surprises: [
