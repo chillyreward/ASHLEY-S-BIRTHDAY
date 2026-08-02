@@ -2,10 +2,10 @@ import { Variants } from "motion/react";
 
 // Spring Physics Presets
 export const springs = {
-  soft: { type: "spring", stiffness: 100, damping: 20 },
-  bouncy: { type: "spring", stiffness: 300, damping: 15 },
-  gentle: { type: "spring", stiffness: 120, damping: 14 },
-  snappy: { type: "spring", stiffness: 400, damping: 30 },
+  soft: { type: "spring" as const, stiffness: 100, damping: 20 },
+  bouncy: { type: "spring" as const, stiffness: 300, damping: 15 },
+  gentle: { type: "spring" as const, stiffness: 120, damping: 14 },
+  snappy: { type: "spring" as const, stiffness: 400, damping: 30 },
 };
 
 // Motion Variants
@@ -47,7 +47,7 @@ export const staggerContainer: Variants = {
 };
 
 export const cardHoverVariants = {
-  rest: { scale: 1, y: 0, shadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)" },
+  rest: { scale: 1, y: 0 },
   hover: {
     scale: 1.03,
     y: -6,

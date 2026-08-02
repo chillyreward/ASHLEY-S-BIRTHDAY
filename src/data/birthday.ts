@@ -30,7 +30,7 @@ export interface MemoryScrapbookItem {
   caption: string;
   date?: string;
   image: string;
-  rotation?: number; // deg for polaroid feel
+  rotation?: number;
   note?: string;
 }
 
@@ -237,13 +237,122 @@ export const birthdayData: BirthdayData = {
       iconName: "Crown",
     },
   ],
-  nineteenThings: Array.from({ length: 19 }, (_, i) => ({
-    id: i + 1,
-    title: `Reason #${i + 1}`,
-    description: `[Placeholder: Reason #${i + 1} why Ashley makes the world a brighter place.]`,
-    category: i % 2 === 0 ? "Personality" : "Memories",
-    image: `/images/ashley-0${(i % 4) + 1}.jpg`,
-  })),
+  nineteenThings: [
+    {
+      id: 1,
+      title: "Your Contagious Laughter",
+      category: "Joy",
+      description: "The way your entire face lights up whenever something genuinely amuses you.",
+    },
+    {
+      id: 2,
+      title: "Your Kind Heart",
+      category: "Character",
+      description: "How deeply you care for others, always spreading gentleness wherever you go.",
+    },
+    {
+      id: 3,
+      title: "Your Radiant Smile",
+      category: "Beauty",
+      description: "It has the power to turn any gloomy day into an absolute masterpiece.",
+    },
+    {
+      id: 4,
+      title: "Your Quiet Strength",
+      category: "Inner Beauty",
+      description: "The grace and resilience you show when navigating life's challenges.",
+    },
+    {
+      id: 5,
+      title: "The Way You Listen",
+      category: "Connection",
+      description: "You listen with your whole heart, making everyone feel truly understood.",
+    },
+    {
+      id: 6,
+      title: "Your Playful Spirit",
+      category: "Fun",
+      description: "Those spontaneous goofy moments that always catch me off guard in the best way.",
+    },
+    {
+      id: 7,
+      title: "Your Unmatched Elegance",
+      category: "Grace",
+      description: "You move through the world with an effortless poise that commands quiet admiration.",
+    },
+    {
+      id: 8,
+      title: "Your Thoughtfulness",
+      category: "Care",
+      description: "Remembering the smallest details about people and making them feel loved.",
+    },
+    {
+      id: 9,
+      title: "Your Passionate Energy",
+      category: "Drive",
+      description: "When you set your mind on something you love, your enthusiasm is inspiring.",
+    },
+    {
+      id: 10,
+      title: "Your Sense of Humor",
+      category: "Laughter",
+      description: "Those inside jokes only we understand that can make us laugh for hours.",
+    },
+    {
+      id: 11,
+      title: "Your Soft Warmth",
+      category: "Comfort",
+      description: "Being near you feels like stepping into warm sunlight on a chilly day.",
+    },
+    {
+      id: 12,
+      title: "Your Loyalty",
+      category: "Trust",
+      description: "You stand by the people you love with unwavering devotion and honesty.",
+    },
+    {
+      id: 13,
+      title: "Your Sharp Mind",
+      category: "Intellect",
+      description: "The clever way you think, analyze, and bring unique perspectives to everything.",
+    },
+    {
+      id: 14,
+      title: "Your Gentle touch",
+      category: "Tenderness",
+      description: "The comfort in a simple squeeze of the hand or a warm hug.",
+    },
+    {
+      id: 15,
+      title: "Your Genuine Authenticity",
+      category: "Truth",
+      description: "You are unapologetically yourself, and that honesty is breathtaking.",
+    },
+    {
+      id: 16,
+      title: "Your Expressive Eyes",
+      category: "Gaze",
+      description: "They tell whole stories before you even speak a single word.",
+    },
+    {
+      id: 17,
+      title: "Your Generous Soul",
+      category: "Giving",
+      description: "Always offering warmth, time, and affection to those around you.",
+    },
+    {
+      id: 18,
+      title: "Your Calming Presence",
+      category: "Peace",
+      description: "In a world of noise, being next to you brings an instant sense of peace.",
+    },
+    {
+      id: 19,
+      title: "Everything You Are",
+      category: "Forever",
+      description: "Every nuance, every laugh, every detail that makes Ashley uniquely you.",
+    },
+  ],
   memories: [
     {
       id: "m-1",

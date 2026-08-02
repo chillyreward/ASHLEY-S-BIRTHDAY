@@ -6,6 +6,7 @@ import { PhotoOpening } from "@/components/photo-opening";
 import { NavigationBar } from "@/components/navigation-bar";
 import { AudioPlayer } from "@/components/audio-player";
 import { RelationshipTimeline } from "@/components/relationship-timeline";
+import { NineteenThings } from "@/components/nineteen-things";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 
 export default function Home() {
@@ -26,7 +27,7 @@ export default function Home() {
           onOpen={() => setHasOpened(true)}
         />
       ) : (
-        /* Phase 4B: Our Story & Relationship Timeline */
+        /* Opened Experience State */
         <div className="relative min-h-screen flex flex-col">
           {/* Top Subtle Progress Indicator: ♡ 01 / 09 */}
           <NavigationBar currentStage={activeStage} totalStages={9} />
@@ -38,12 +39,15 @@ export default function Home() {
             artist={birthdayData.audio.artist}
           />
 
-          {/* Relationship Story Timeline */}
+          {/* Phase 4B: Relationship Story Timeline */}
           <RelationshipTimeline
             items={birthdayData.relationshipTimeline}
             onPhotoClick={(src, caption) => setLightboxState({ src, caption })}
             onActiveStageChange={(stageIdx) => setActiveStage(stageIdx)}
           />
+
+          {/* Phase 4C: 19 Things About Ashley Interactive Cards */}
+          <NineteenThings items={birthdayData.nineteenThings} />
 
           {/* Interactive Photo Lightbox */}
           <PhotoLightbox
