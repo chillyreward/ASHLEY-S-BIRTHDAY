@@ -1,0 +1,332 @@
+export interface TimelineItem {
+  id: string;
+  stage: string;
+  title: string;
+  date?: string;
+  location?: string;
+  description: string;
+  image?: string;
+  quote?: string;
+  tag?: string;
+}
+
+export interface NoticeItem {
+  id: string;
+  title: string;
+  detail: string;
+  iconName?: string;
+}
+
+export interface NineteenThing {
+  id: number;
+  title: string;
+  description: string;
+  category?: string;
+  image?: string;
+}
+
+export interface MemoryScrapbookItem {
+  id: string;
+  caption: string;
+  date?: string;
+  image: string;
+  rotation?: number; // deg for polaroid feel
+  note?: string;
+}
+
+export interface EnvelopeSurprise {
+  id: string;
+  sender: string;
+  tagline: string;
+  title: string;
+  content: string;
+  stamp?: string;
+  color?: string;
+}
+
+export interface BirthdayLetter {
+  salutation: string;
+  opening: string;
+  paragraphs: string[];
+  closing: string;
+  signOff: string;
+}
+
+export interface BirthdayWish {
+  id: string;
+  wish: string;
+  author?: string;
+}
+
+export interface BirthdayData {
+  name: string;
+  age: number;
+  birthDate: string;
+  formattedDate: string;
+  heroImages: string[];
+  audio: {
+    src: string;
+    title: string;
+    artist: string;
+  };
+  openingPhrases: {
+    subtleGreeting: string;
+    preludeText: string;
+    curiosityPrompt: string;
+  };
+  relationshipTimeline: TimelineItem[];
+  thingsINoticed: NoticeItem[];
+  nineteenThings: NineteenThing[];
+  memories: MemoryScrapbookItem[];
+  surprises: EnvelopeSurprise[];
+  letter: BirthdayLetter;
+  wishes: BirthdayWish[];
+  finalSection: {
+    title: string;
+    subtitle: string;
+    image: string;
+    finalMessage: string;
+  };
+}
+
+export const birthdayData: BirthdayData = {
+  name: "Ashley",
+  age: 19,
+  birthDate: "2026-08-03",
+  formattedDate: "August 3, 2026",
+  heroImages: [
+    "/images/ashley-01.jpg",
+    "/images/ashley-02.jpg",
+    "/images/ashley-03.jpg",
+    "/images/ashley-04.jpg",
+  ],
+  audio: {
+    src: "/audio/birthday-song.mp3",
+    title: "Happy Birthday Ashley",
+    artist: "A Special Song For You",
+  },
+  openingPhrases: {
+    subtleGreeting: "Remember this?",
+    preludeText: "Before you turn 19...",
+    curiosityPrompt: "Open this.",
+  },
+  relationshipTimeline: [
+    {
+      id: "stage-1",
+      stage: "1. The Spark",
+      title: "When We First Met",
+      date: "The Beginning",
+      location: "Where It All Started",
+      description: "From the very first conversation, there was something undeniably magnetic about you. A smile that lit up the whole space and made everything else quiet down.",
+      image: "/images/ashley-01.jpg",
+      quote: "Some people enter your life and instantly change the frequency of everything.",
+      tag: "First Sight",
+    },
+    {
+      id: "stage-2",
+      stage: "2. The Connection",
+      title: "First Meaningful Moments",
+      date: "Early Days",
+      location: "Late Night Conversations",
+      description: "Hours felt like minutes whenever we spoke. We talked about everything and nothing, discovering how naturally our thoughts synced together.",
+      image: "/images/ashley-02.jpg",
+      quote: "Talking to you felt like coming home to a place I had known forever.",
+      tag: "Unforgettable",
+    },
+    {
+      id: "stage-3",
+      stage: "3. The Warmth",
+      title: "Early Memories",
+      date: "Shared Laughs",
+      location: "Our Favorite Spots",
+      description: "Every small outing turned into an adventure. Your contagious laughter, your spontaneous energy, and those soft look-away smiles.",
+      image: "/images/ashley-03.jpg",
+      quote: "Happiness became so simple: just being wherever you were.",
+      tag: "Pure Joy",
+    },
+    {
+      id: "stage-4",
+      stage: "4. The Dates",
+      title: "Special Days & Adventures",
+      date: "Memorable Dates",
+      location: "Everywhere With You",
+      description: "From quiet coffee runs to long walks where we lost track of time. Every single date brought out a new side of your gentle, hilarious, and thoughtful spirit.",
+      image: "/images/ashley-04.jpg",
+      quote: "The best place in the world is right beside you.",
+      tag: "Adventures",
+    },
+    {
+      id: "stage-5",
+      stage: "5. The Little Details",
+      title: "Things We Discovered",
+      date: "Growing Closer",
+      location: "Deep Discussions",
+      description: "Learning all your little quirks, your passion, the music that makes you sing along, and the way you care so deeply about the people in your life.",
+      image: "/images/ashley-01.jpg",
+      quote: "The more I learned about you, the more incredible you became to me.",
+      tag: "Discovery",
+    },
+    {
+      id: "stage-6",
+      stage: "6. The Bond",
+      title: "Moments We Became Closer",
+      date: "Deepening Love",
+      location: "Quiet Moments",
+      description: "Through every high and every quiet day, standing by each other showed us what real trust and warmth feel like. You became my safest space.",
+      image: "/images/ashley-02.jpg",
+      quote: "You are my favorite thought every morning and my peace every night.",
+      tag: "Closer Than Ever",
+    },
+    {
+      id: "stage-7",
+      stage: "7. The Favorites",
+      title: "Favorite Shared Memories",
+      date: "Treasured Moments",
+      location: "In Our Hearts",
+      description: "Looking back at the snapshots of our journey together—each picture holds a story, a joke, a warm hug, and a memory we'll treasure forever.",
+      image: "/images/ashley-03.jpg",
+      quote: "My favorite memories are all written with you.",
+      tag: "Treasures",
+    },
+    {
+      id: "stage-8",
+      stage: "8. Today",
+      title: "Where We Are Now",
+      date: "Present Day",
+      location: "Right Here, Right Now",
+      description: "Stronger, happier, and more in love with who you are every day. You've grown into such a radiant, intelligent, and breathtaking woman.",
+      image: "/images/ashley-04.jpg",
+      quote: "I love who we were, who we are, and everything we're yet to become.",
+      tag: "Forever Growing",
+    },
+    {
+      id: "stage-9",
+      stage: "9. Milestone 19",
+      title: "Her 19th Birthday",
+      date: "August 3, 2026",
+      location: "19 Years Of Ashley",
+      description: "Today is all about celebrating YOU! 19 years of elegance, beauty, kindness, and light. Here's to making this year your most magical one yet.",
+      image: "/images/ashley-01.jpg",
+      quote: "Happy 19th Birthday to the girl who holds my heart!",
+      tag: "August 3, 2026",
+    },
+  ],
+  thingsINoticed: [
+    {
+      id: "n-1",
+      title: "The Way Your Eyes Light Up",
+      detail: "Whenever you talk about something you truly love, your eyes sparkle with this infectious energy that makes it impossible not to smile with you.",
+      iconName: "Sparkles",
+    },
+    {
+      id: "n-2",
+      title: "Your Subtle Laugh",
+      detail: "That genuine, soft laugh when something catches you off guard—it's hands down my absolute favorite sound.",
+      iconName: "Heart",
+    },
+    {
+      id: "n-3",
+      title: "Your Incomparable Kindness",
+      detail: "How deeply you care for people around you, noticing small things others miss, and making everyone feel valued.",
+      iconName: "Sun",
+    },
+    {
+      id: "n-4",
+      title: "Your Breathtaking Grace",
+      detail: "The effortlessly gorgeous way you carry yourself through every room and every moment.",
+      iconName: "Crown",
+    },
+  ],
+  nineteenThings: Array.from({ length: 19 }, (_, i) => ({
+    id: i + 1,
+    title: `Reason #${i + 1}`,
+    description: `[Placeholder: Reason #${i + 1} why Ashley makes the world a brighter place.]`,
+    category: i % 2 === 0 ? "Personality" : "Memories",
+    image: `/images/ashley-0${(i % 4) + 1}.jpg`,
+  })),
+  memories: [
+    {
+      id: "m-1",
+      caption: "Golden hour memories with you",
+      date: "Summer 2026",
+      image: "/images/ashley-01.jpg",
+      rotation: -3,
+      note: "One of my absolute favorite photos of you.",
+    },
+    {
+      id: "m-2",
+      caption: "That unforgettable smile",
+      date: "Recent Moments",
+      image: "/images/ashley-02.jpg",
+      rotation: 2,
+      note: "You look so naturally gorgeous here.",
+    },
+    {
+      id: "m-3",
+      caption: "Soft laughter & quiet joy",
+      date: "Special Times",
+      image: "/images/ashley-03.jpg",
+      rotation: -2,
+      note: "A core memory frozen in time.",
+    },
+    {
+      id: "m-4",
+      caption: "Celebrating 19 amazing years",
+      date: "August 3, 2026",
+      image: "/images/ashley-04.jpg",
+      rotation: 4,
+      note: "Here's to your best chapter yet!",
+    },
+  ],
+  surprises: [
+    {
+      id: "env-1",
+      sender: "To My Favorite Person",
+      tagline: "Open when you need a reminder...",
+      title: "How Much You Mean To Me",
+      content: "Ashley, you bring so much warmth into my world. Never forget how loved, admired, and cherished you are every single day.",
+      stamp: "💖",
+      color: "from-pink-100 to-rose-200",
+    },
+    {
+      id: "env-2",
+      sender: "A Little Secret",
+      tagline: "Open for a small smile...",
+      title: "My Favorite Part of Every Day",
+      content: "No matter how busy or crazy life gets, getting to talk to you or see your face instantly turns any bad day into a good one.",
+      stamp: "🌸",
+      color: "from-rose-100 to-pink-200",
+    },
+    {
+      id: "env-3",
+      sender: "Birthday Note",
+      tagline: "Open on August 3...",
+      title: "Welcome to 19!",
+      content: "May your 19th year be full of unforgettable adventures, endless giggles, big achievements, and all the love you deserve!",
+      stamp: "👑",
+      color: "from-pink-200 to-amber-100",
+    },
+  ],
+  letter: {
+    salutation: "Dearest Ashley,",
+    opening: "As you turn 19 today, I wanted to take a moment to write down what words sometimes fail to capture in person.",
+    paragraphs: [
+      "Watching you grow, laugh, and navigate life has been one of the greatest joys. You have a heart of gold and a spirit that brightens up even the dimmest rooms.",
+      "Thank you for all the shared memories, the late-night talks, the silly inside jokes, and the quiet comfort of just being together. Every chapter with you is better than the last.",
+      "As you step into 19, I hope you chase every dream with confidence, knowing that I'm right here cheering for you, supporting you, and admiring everything you do.",
+    ],
+    closing: "Always and forever,",
+    signOff: "Happy 19th Birthday, my love! ❤️",
+  },
+  wishes: [
+    { id: "w-1", wish: "A year filled with endless laughter, peace, and love!" },
+    { id: "w-2", wish: "May all your biggest dreams and goals come true." },
+    { id: "w-3", wish: "Health, happiness, and unforgettable new adventures." },
+  ],
+  finalSection: {
+    title: "Forever Celebrating Ashley",
+    subtitle: "Happy 19th Birthday, Ashley! August 3, 2026.",
+    image: "/images/ashley-01.jpg",
+    finalMessage: "Thank you for being the most incredible person in my life. Here's to 19 and beyond!",
+  },
+};
