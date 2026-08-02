@@ -9,6 +9,7 @@ import { RelationshipTimeline } from "@/components/relationship-timeline";
 import { NineteenThings } from "@/components/nineteen-things";
 import { MemoryScrapbook } from "@/components/memory-scrapbook";
 import { DigitalSurprises } from "@/components/digital-surprises";
+import { BirthdayLetterComponent } from "@/components/birthday-letter";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 
 export default function Home() {
@@ -56,6 +57,9 @@ export default function Home() {
 
           {/* Phase 4E: Interactive Digital Surprises Gift Wall */}
           <DigitalSurprises surprises={birthdayData.surprises} />
+
+          {/* Phase 4F: Emotional Birthday Letter */}
+          <BirthdayLetterComponent letter={birthdayData.letter} />
 
           {/* Interactive Photo Lightbox */}
           <PhotoLightbox
