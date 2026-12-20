@@ -1,43 +1,22 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans, Dancing_Script } from "next/font/google";
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/cormorant-garamond/500-italic.css";
+import "@fontsource-variable/inter";
 import "./globals.css";
 
-const serifFont = Playfair_Display({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const sansFont = Plus_Jakarta_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const cursiveFont = Dancing_Script({
-  variable: "--font-cursive",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Happy 19th Birthday, Ashley! 💕",
-  description: "A private interactive journey celebrating Ashley's 19th birthday on August 3, 2026.",
+  title: "This is us, down the line",
+  description: "A Christmas and New Year note for Ashley.",
+  robots: { index: false, follow: false },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${serifFont.variable} ${sansFont.variable} ${cursiveFont.variable} scroll-smooth h-full antialiased selection:bg-pink-300 selection:text-pink-900`}
-    >
-      <body className="min-h-full flex flex-col bg-pink-950 text-pink-50 font-sans overflow-x-hidden">
-        {children}
-      </body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }
