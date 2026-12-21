@@ -6,9 +6,9 @@ import { SITE } from "@/data/story";
 function WaxSeal({ broken }: { broken: boolean }) {
   return (
     <svg viewBox="0 0 200 200" aria-hidden="true" className={`h-44 w-44 drop-shadow-[0_10px_24px_rgba(0,0,0,.6)] md:h-52 md:w-52 ${broken ? "seal-broken" : ""}`}>
-      <path d="M100 6c18 0 22 14 38 16s28 10 28 28 14 22 14 40-14 22-14 40-10 26-28 28-20 14-38 14-22-14-40-14-28-10-28-28-14-22-14-40 14-22 14-40 10-26 28-28S82 6 100 6Z" fill="#7a2b24" />
-      <circle cx="100" cy="100" r="62" fill="none" stroke="#c9a063" strokeOpacity=".55" strokeWidth="2" />
-      <path d="M100 138c-30-19-42-34-42-50 0-16 11-24 23-24 8 0 15 4 19 11 4-7 11-11 19-11 12 0 23 8 23 24 0 16-12 31-42 50Z" fill="#c9a063" fillOpacity=".92" />
+      <path d="M100 6c18 0 22 14 38 16s28 10 28 28 14 22 14 40-14 22-14 40-10 26-28 28-20 14-38 14-22-14-40-14-28-10-28-28-14-22-14-40 14-22 14-40 10-26 28-28S82 6 100 6Z" fill="#8a1f36" />
+      <circle cx="100" cy="100" r="62" fill="none" stroke="#d8b46c" strokeOpacity=".55" strokeWidth="2" />
+      <path d="M100 138c-30-19-42-34-42-50 0-16 11-24 23-24 8 0 15 4 19 11 4-7 11-11 19-11 12 0 23 8 23 24 0 16-12 31-42 50Z" fill="#d8b46c" fillOpacity=".92" />
     </svg>
   );
 }

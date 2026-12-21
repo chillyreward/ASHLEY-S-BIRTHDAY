@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0c0806;
-  --color-mahogany: #2b1710;
+  --color-ink: #0a0709;
+  --color-mahogany: #2a0f19;
   --color-sepia: #5c3a26;
-  --color-brass: #c9a063;
-  --color-rose: #b9806a;
+  --color-brass: #d8b46c;
+  --color-rose: #d9979d;
   --color-paper: #e9d8bc;
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: "EB Garamond Variable", Georgia, serif;

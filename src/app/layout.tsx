@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: "A Christmas and New Year letter, from the first of July to the last night of the year.",
   robots: { index: false, follow: false },
 };
-export const viewport: Viewport = { themeColor: "#0c0806" };
+export const viewport: Viewport = { themeColor: "#0a0709" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

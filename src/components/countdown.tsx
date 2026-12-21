@@ -25,7 +25,7 @@ export function Countdown() {
 
   function celebrate() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const colors = ["#c9a063", "#b9806a", "#e9d8bc", "#7a2b24"];
+    const colors = ["#d8b46c", "#d9979d", "#e9d8bc", "#8a1f36"];
     confetti({ particleCount: 110, spread: 80, origin: { y: 0.7 }, colors });
   }
 
