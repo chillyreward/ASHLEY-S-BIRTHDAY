@@ -1,4 +1,5 @@
-/** Everything Ashley reads lives here. Edit the words freely. */
+/** Everything Ashley reads lives here. Edit the words freely.
+ * TODO(Lenny): the captions below are draft wording based on the photos. Replace any line with your real memory of the day. */
 
 export interface Media {
   photos: string[]; // filenames in /public/media

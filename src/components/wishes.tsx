@@ -1,32 +1,19 @@
-"use client";
-
-import { motion } from "motion/react";
 import { WISHES } from "@/data/story";
 
 export function Wishes() {
   return (
-    <section className="bg-parchment py-20 text-espresso md:py-28">
-      <div className="mx-auto max-w-6xl px-6 md:px-10">
-        <p className="eyebrow !text-cranberry">Dec 25</p>
-        <h2 className="font-display mt-3 max-w-2xl text-4xl leading-tight md:text-6xl">
-          Merry Christmas. <em className="text-cranberry">Here&apos;s what I wish you.</em>
-        </h2>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {WISHES.map((w, i) => (
-            <motion.div
-              key={w.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              className="rounded-2xl border border-walnut/20 bg-linen/60 p-6"
-            >
-              <p className="font-display text-3xl italic text-cranberry">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="font-display mt-3 text-2xl font-semibold leading-snug">{w.title}</h3>
-              <p className="mt-2 text-[15px] text-walnut">{w.body}</p>
-            </motion.div>
+    <section className="bg-mahogany px-5 py-24 md:py-32">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="font-display text-5xl font-medium italic text-paper md:text-7xl">What I wish for us</h2>
+        <ul className="mt-14 grid gap-5 md:grid-cols-2">
+          {WISHES.map((w) => (
+            <li key={w.id} className="relative border border-brass/40 bg-ink/50 p-8 md:p-10">
+              <span aria-hidden="true" className="absolute -top-px left-8 h-6 w-3 bg-rose" style={{ clipPath: "polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)" }} />
+              <h3 className="font-display text-3xl italic text-brass">{w.title}</h3>
+              <p className="mt-3 text-xl text-paper/80">{w.body}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

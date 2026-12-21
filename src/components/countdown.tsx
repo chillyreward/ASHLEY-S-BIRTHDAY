@@ -24,37 +24,32 @@ export function Countdown() {
   const t = parts(left ?? 0);
 
   function celebrate() {
-    const colors = ["#e3bd7a", "#c98a4b", "#f2e6d1", "#8a2a3a"];
-    confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 }, colors });
-    setTimeout(() => confetti({ particleCount: 80, angle: 60, spread: 60, origin: { x: 0, y: 0.8 }, colors }), 250);
-    setTimeout(() => confetti({ particleCount: 80, angle: 120, spread: 60, origin: { x: 1, y: 0.8 }, colors }), 400);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const colors = ["#c9a063", "#b9806a", "#e9d8bc", "#7a2b24"];
+    confetti({ particleCount: 110, spread: 80, origin: { y: 0.7 }, colors });
   }
 
   return (
-    <section className="relative overflow-hidden bg-espresso py-24 text-center md:py-32">
-      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(201,138,75,0.25),transparent_60%)]" />
-      <div className="relative mx-auto max-w-3xl px-6">
-        <p className="eyebrow">Jan 1 · 2027</p>
-        <h2 className="font-display mt-3 text-4xl md:text-6xl">
-          {done ? "Happy New Year, Ashley." : <>Until the <em className="text-gold">new year</em></>}
+    <section className="bg-mahogany px-5 py-24 text-center md:py-32">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="font-display text-5xl italic text-paper md:text-7xl">
+          {done ? "Happy New Year, Ashley." : "Until the new year"}
         </h2>
-
         {!done && (
-          <div className="mt-10 grid grid-cols-4 gap-3" role="timer" aria-label="Countdown to New Year">
-            {([["Days", t.d], ["Hours", t.h], ["Minutes", t.m], ["Seconds", t.s]] as const).map(([l, n]) => (
-              <div key={l} className="rounded-2xl border border-gold/25 bg-bark/60 px-2 py-5">
-                <p className="font-display text-4xl tabular-nums [font-variant-numeric:lining-nums_tabular-nums] md:text-6xl">{left === null ? "--" : String(n).padStart(2, "0")}</p>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-gold/80">{l}</p>
+          <div className="mt-12 grid grid-cols-4 gap-3" role="timer" aria-label="Countdown to New Year">
+            {([["days", t.d], ["hours", t.h], ["minutes", t.m], ["seconds", t.s]] as const).map(([l, n]) => (
+              <div key={l} className="border border-brass/40 bg-ink/50 px-1 py-6">
+                <p className="font-display text-4xl tabular-nums text-paper md:text-6xl">{left === null ? "--" : String(n).padStart(2, "0")}</p>
+                <p className="mt-1 text-sm text-brass">{l}</p>
               </div>
             ))}
           </div>
         )}
-
         <button
           onClick={celebrate}
-          className="mt-10 rounded-full bg-gold px-8 py-3.5 text-sm font-semibold tracking-wide text-espresso transition-colors hover:bg-parchment"
+          className="mt-12 min-h-[48px] rounded-full bg-brass px-9 text-lg font-semibold text-ink transition-colors hover:bg-paper"
         >
-          Make a wish ✦
+          Make a wish
         </button>
       </div>
     </section>
